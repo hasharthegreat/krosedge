@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business & Founders | KrosEdge</title>
+    <meta name="description" content="KrosEdge business model, live valuation, and founder details.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --bg-dark: #0a0f1c;
+            --bg-card: #111a2e;
+            --bg-lighter: #162032;
+            --primary: #00d4ff; /* Cyan */
+            --secondary: #7000ff; /* Purple */
+            --accent-green: #00ff9d;
+            --accent-red: #ff4d4d;
+            --text-main: #ffffff;
+            --text-muted: #a0aab5;
+            --border: #2a3b55;
+            --gradient: linear-gradient(135deg, var(--secondary), var(--primary));
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- HEADER --- */
+        header {
+            background-color: rgba(10, 15, 28, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span { color: var(--primary); }
+
+        .back-home {
+            font-size: 0.9rem;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 8px 20px;
+            border-radius: 4px;
+        }
+
+        .back-home:hover { background: var(--primary); color: var(--bg-dark); }
+
+        /* --- LIVE DASHBOARD SECTION --- */
+        .dashboard-section {
+            margin-top: 100px;
+            padding: 60px 0 40px;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(112, 0, 255, 0.1) 0%, transparent 70%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .valuation-wrapper { margin-bottom: 30px; }
+
+        .valuation-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .valuation-amount {
+            font-size: 4rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 255, 157, 0.1);
+            color: var(--accent-green);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .live-dot {
+            width: 8px; height: 8px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .stat-card h4 { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 5px; font-weight: 400; }
+        .stat-card .value { font-size: 1.5rem; font-weight: 700; color: var(--text-main); }
+        .stat-card .sub-text { font-size: 0.75rem; color: var(--primary); margin-top: 5px; }
+
+        /* --- ANALYTICS SECTION --- */
+        .analytics-section { padding: 60px 0; }
+        
+        .analytics-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: var(--text-main);
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .analytics-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .analytics-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .analytics-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .analytics-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .analytics-bar {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .analytics-change {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .text-green { color: var(--accent-green); }
+        .text-red { color: var(--accent-red); }
+
+        /* --- FOUNDERS SECTION --- */
+        .founders-title { text-align: center; margin-bottom: 40px; font-size: 2rem; color: var(--text-main); }
+
+        .founders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .founder-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .founder-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+
+        .card-header {
+            display: flex;
+            padding: 25px;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border);
+            background: rgba(255,255,255,0.02);
+        }
+
+        .founder-img {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+        }
+
+        .founder-info h3 { font-size: 1.4rem; margin-bottom: 2px; }
+        .founder-info span { color: var(--secondary); font-size: 0.85rem; font-weight: 600; letter-spacing: 1px; }
+
+        .card-body { padding: 25px; }
+
+        .holding-stat {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .label { color: var(--text-muted); }
+        .data { color: var(--text-main); font-weight: 600; }
+        
+        .net-worth-display {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: right;
+        }
+
+        .net-worth-display span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--accent-green);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .net-worth-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .role-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #05080f;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: #556080;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .valuation-amount { font-size: 2.8rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .founders-grid { grid-template-columns: 1fr; }
+            .card-header { flex-direction: column; text-align: center; }
+            .net-worth-amount { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-cube"></i> Kros<span>Edge</span>
+            </a>
+            <a href="index.html" class="back-home">
+                <i class="fa-solid fa-arrow-left"></i> Back Home
+            </a>
+        </div>
+    </header>
+
+    <!-- Live Valuation Dashboard -->
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="valuation-wrapper">
+                <p class="valuation-label">Total Company Valuation</p>
+                <div id="company-valuation" class="valuation-amount">$6,000</div>
+                <div class="live-badge">
+                    <span class="live-dot"></span> Real time 
+                </div>
+            </div>
+
+            <!-- Market Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Total Shares Issued</h4>
+                    <div class="value">1,800</div>
+                    <div class="sub-text">100% Equity</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Current Share Price</h4>
+                    <div id="share-price" class="value">$3.33</div>
+                    <div class="sub-text">Per Share</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Market Cap</h4>
+                    <div class="value">Our Marketcap follow demand base formula of service</div>
+                    <div class="sub-text">Real Time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Section -->
+    <section class="container analytics-section">
+        <h2 class="analytics-title">Share Performance Analytics</h2>
+        
+        <div class="analytics-grid">
+            <!-- Daily -->
+            <div class="analytics-card">
+                <div>
+                    <div class="analytics-header">
+                        <span>24H</span>
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div class="analytics-price">$3.45</div>
+                    <div class="analytics-change text-green">+2.4% <i class="fa-solid fa-arrow-up"></i></div>
+                </div>
+                <div class="analytics-bar-container">
+                    <div class="analytics-bar" style="width: 60%;"></div>
+                </div>
+            </div>
+
+            <!-- Weekly -->
+            <div class="analytics-card">
+                <div>
+                    <div class="analytics-header">
+                        <span>7 Days</span>
+                        <i class="fa-solid fa-calendar-week"></i>
+                    </div>
+                    <div class="analytics-price">$2.98</div>
+                    <div class="analytics-change text-red">-1.2% <i class="fa-solid fa-arrow-down"></i></div>
+                </div>
+                <div class="analytics-bar-container">
+                    <div class="analytics-bar" style="width: 45%;"></div>
+                </div>
+            </div>
+
+            <!-- Monthly -->
+            <div class="analytics-card">
+                <div>
+                    <div class="analytics-header">
+                        <span>30 Days</span>
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                    <div class="analytics-price">$4.12</div>
+                    <div class="analytics-change text-green">+15.3% <i class="fa-solid fa-arrow-up"></i></div>
+                </div>
+                <div class="analytics-bar-container">
+                    <div class="analytics-bar" style="width: 75%;"></div>
+                </div>
+            </div>
+
+            <!-- Yearly -->
+            <div class="analytics-card">
+                <div>
+                    <div class="analytics-header">
+                        <span>1 Year</span>
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <div class="analytics-price">$8.50</div>
+                    <div class="analytics-change text-green">+120.5% <i class="fa-solid fa-arrow-up"></i></div>
+                </div>
+                <div class="analytics-bar-container">
+                    <div class="analytics-bar" style="width: 90%;"></div>
+                </div>
+            </div>
+
+            <!-- All Time -->
+            <div class="analytics-card">
+                <div>
+                    <div class="analytics-header">
+                        <span>All Time High</span>
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div class="analytics-price">$12.40</div>
+                    <div class="analytics-change text-green">ATH</div>
+                </div>
+                <div class="analytics-bar-container">
+                    <div class="analytics-bar" style="width: 95%;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founders Section -->
+    <section class="container content-section">
+        <h2 class="founders-title">Equity Holders</h2>
+        
+        <div class="founders-grid">
+            
+           
+
+            <!-- M. Hashar Card -->
+            <div class="founder-card">
+                <div class="card-header">
+                    <!-- REPLACE SRC WITH 'hashar.jpg' -->
+                    <img src="hashar.jpeg" alt="M. Hashar" class="founder-img">
+                    <div class="founder-info">
+                        <h3>M. Hashar</h3>
+                        <span>Chief Operations Strategist (COS)</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p class="role-desc">Leads daily operations, executes business plans, and ensures smooth management of activities.</p>
+                    
+                    <div class="holding-stat">
+                        <span class="label">Ownership Stake</span>
+                        <span class="data">50%</span>
+                    </div>
+                    <div class="holding-stat">
+                        <span class="label">Shares Owned</span>
+                        <span class="data">900</span>
+                    </div>
+                    
+                    <div class="net-worth-display">
+                        <span>Real-Time Holding Value</span>
+                        <div id="hashar-value" class="net-worth-amount">$3,000</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+         <!-- Essa Tarar Card -->
+            <div class="founder-card">
+                <div class="card-header">
+                    <!-- REPLACE SRC WITH 'essa.jpg' -->
+                    <img src="essa.jpeg" alt="Essa Tarar" class="founder-img">
+                    <div class="founder-info">
+                        <h3>Essa Tarar</h3>
+                        <span>Chief Capital Officer (CCO)</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p class="role-desc">Provides critical investment, manages financial resources, and guides the strategic vision.</p>
+                    
+                    <div class="holding-stat">
+                        <span class="label">Ownership Stake</span>
+                        <span class="data">50%</span>
+                    </div>
+                    <div class="holding-stat">
+                        <span class="label">Shares Owned</span>
+                        <span class="data">900</span>
+                    </div>
+                    
+                    <div class="net-worth-display">
+                        <span>Real-Time Holding Value</span>
+                        <div id="essa-value" class="net-worth-amount">$3,000</div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 KrosEdge. All rights reserved.</p>
+            <div style="margin-top: 10px; font-size: 0.75rem; opacity: 0.6;">
+                *Valuation limits set between $1 and $30 per share. Updates occur every 30 minutes.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // CONSTANTS
+        const totalShares = 1800;
+        const sharesPerFounder = 900;
+        const founderStakePercentage = 0.50;
+        
+        // PRICE LIMITS
+        const minSharePrice = 1.00;
+        const maxSharePrice = 30.00;
+
+        // Initial State (Starting around $3.33 = $6000 valuation)
+        let currentSharePrice = 3.33;
+        
+        // CHANGE THIS TO 1800000 for 30 minutes (Currently set to 3000ms for testing purposes)
+        // 30 Minutes = 30 * 60 * 1000 = 1,800,000 ms
+        const updateInterval = 1800000; 
+
+        // DOM ELEMENTS
+        const elCompanyValuation = document.getElementById('company-valuation');
+        const elSharePrice = document.getElementById('share-price');
+        const elEssaValue = document.getElementById('essa-value');
+        const elHasharValue = document.getElementById('hashar-value');
+
+        // Formatter for Currency
+        const currencyFormatter = new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: 'USD',
+        });
+
+        const shareFormatter = new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: 'USD',
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+        function updateDashboard() {
+            // 1. Calculate Fluctuation (Randomly change price by +/- $0.50)
+            const fluctuation = (Math.random() * 1.00) - 0.50;
+            let newPrice = currentSharePrice + fluctuation;
+
+            // 2. Clamp Logic (Force price between $1 and $30)
+            if (newPrice < minSharePrice) newPrice = minSharePrice + 0.01; // Bounce off bottom
+            if (newPrice > maxSharePrice) newPrice = maxSharePrice - 0.01; // Bounce off top
+
+            currentSharePrice = newPrice;
+
+            // 3. Calculate Valuation based on new price
+            const currentValuation = currentSharePrice * totalShares;
+            const currentFounderValue = currentValuation * founderStakePercentage;
+
+            // 4. Update Text
+            elCompanyValuation.innerText = currencyFormatter.format(currentValuation);
+            elSharePrice.innerText = shareFormatter.format(currentSharePrice);
+            elEssaValue.innerText = currencyFormatter.format(currentFounderValue);
+            elHasharValue.innerText = currencyFormatter.format(currentFounderValue);
+        }
+
+        // Initialize immediately on load
+        updateDashboard();
+
+        // Start the interval
+        setInterval(updateDashboard, updateInterval);
+
+    </script>
+</body>
+</html>

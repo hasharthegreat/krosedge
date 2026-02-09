@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Plans | KrosEdge</title>
+    <meta name="description" content="The future roadmap and vision of KrosEdge.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --bg-dark: #0a0f1c;
+            --bg-card: #111a2e;
+            --bg-lighter: #162032;
+            --primary: #00d4ff; /* Cyan */
+            --secondary: #7000ff; /* Purple */
+            --accent-green: #00ff9d;
+            --text-main: #ffffff;
+            --text-muted: #a0aab5;
+            --border: #2a3b55;
+            --gradient: linear-gradient(135deg, var(--secondary), var(--primary));
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- HEADER --- */
+        header {
+            background-color: rgba(10, 15, 28, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span { color: var(--primary); }
+
+        .back-home {
+            font-size: 0.9rem;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 8px 20px;
+            border-radius: 4px;
+        }
+
+        .back-home:hover { background: var(--primary); color: var(--bg-dark); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            margin-top: 100px;
+            padding: 80px 0;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(112, 0, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        /* --- ROADMAP TIMELINE --- */
+        .roadmap-section { padding: 60px 0 100px; }
+
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Vertical Line */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--border);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+        }
+
+        /* Timeline Items */
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background-color: var(--bg-dark);
+            border: 3px solid var(--primary);
+            top: 25px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* Left Side */
+        .left { left: 0; }
+        /* Right Side */
+        .right { left: 50%; }
+
+        /* Fix dots for right side */
+        .right::after { left: -8px; }
+
+        /* Content Cards */
+        .content {
+            padding: 25px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            position: relative;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .content:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .phase-tag {
+            display: inline-block;
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .content h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .content p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* Feature List inside Cards */
+        .feature-list li {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-list li i {
+            color: var(--secondary);
+            font-size: 0.8rem;
+        }
+
+        /* Icons on Timeline */
+        .timeline-icon {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            top: 13px;
+            right: -20px;
+            z-index: 2;
+            color: var(--primary);
+        }
+        .right .timeline-icon { left: -20px; }
+
+        /* --- CTA SECTION --- */
+        .cta-section {
+            background: var(--bg-lighter);
+            padding: 80px 0;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cta-box h2 { font-size: 2rem; margin-bottom: 20px; }
+        .cta-box p { color: var(--text-muted); margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #05080f;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: #556080;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media screen and (max-width: 768px) {
+            /* Stack the timeline vertically */
+            .timeline::after { left: 31px; }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after { left: 23px; } /* Adjust dot */
+            .timeline-icon { left: 11px; } /* Adjust icon */
+            .right { left: 0%; }
+            
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-cube"></i> Kros<span>Edge</span>
+            </a>
+            <a href="index.html" class="back-home">
+                <i class="fa-solid fa-arrow-left"></i> Back Home
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="container hero">
+        <h1>Our Roadmap</h1>
+        <p>KrosEdge aims to evolve into a leading platform for effortless online earnings by continuously enhancing user experience and expanding its features.</p>
+    </section>
+
+    <!-- Roadmap Timeline -->
+    <section class="roadmap-section container">
+        <div class="timeline">
+
+            <!-- Phase 1: Near Future -->
+            <div class="timeline-item left">
+                <div class="timeline-icon">
+                    <i class="fa-solid fa-rocket"></i>
+                </div>
+                <div class="content">
+                    <span class="phase-tag">Phase 1: Near Future</span>
+                    <h2>Experience & Accessibility</h2>
+                    <p>We are focusing on refining the user interface and making the platform accessible everywhere.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check"></i> <strong>Personalized Dashboards:</strong> Custom views for every user type.</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Advanced Analytics:</strong> Deep insights into earnings and performance.</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Mobile App Integration:</strong> Full iOS and Android support.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Phase 2: Growth -->
+            <div class="timeline-item right">
+                <div class="timeline-icon">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+                <div class="content">
+                    <span class="phase-tag">Phase 2: Expansion</span>
+                    <h2>Global Growth</h2>
+                    <p>On the growth side, KrosEdge intends to expand its user base globally while keeping the “Get Paid for Free” promise intact.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check"></i> <strong>Strategic Partnerships:</strong> Collaborating with tech leaders.</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Global Reach:</strong> Multi-language support and regional servers.</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>New Monetization:</strong> Exploring revenue streams that don't cost the user.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Phase 3: Long Term -->
+            <div class="timeline-item left">
+                <div class="timeline-icon">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <div class="content">
+                    <span class="phase-tag">Phase 3: Long-Term Vision</span>
+                    <h2>AI & Ecosystem</h2>
+                    <p>Long-term, we envision scaling the platform with AI-powered recommendations and integration with other digital ecosystems.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check"></i> <strong>AI Recommendations:</strong> Smart suggestions to maximize income.</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Premium Features:</strong> Advanced tools for power users.</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Low-Cost Scaling:</strong> Maintaining a high-value model.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA / Vision Statement -->
+    <section class="cta-section">
+        <div class="container cta-box">
+            <h2>Increasing Value & Impact</h2>
+            <p>These steps will not only enhance user satisfaction but also increase the overall valuation and market impact of KrosEdge.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 KrosEdge. All rights reserved.</p>
+            <div style="margin-top: 10px; font-size: 0.75rem; opacity: 0.6;">
+                Future roadmap is subject to change based on market conditions.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
